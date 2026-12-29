@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chân Trời Sự Kiện</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Game lái tàu quanh một hố đen. Càng bay sát càng nhiều điểm, nhưng thời gian ở nhà trôi càng nhanh. Nhớ về trước khi không còn ai đợi.">
+<meta name="theme-color" content="#040307">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chân Trời Sự Kiện">
+<meta property="og:description" content="Lái tàu sát một hố đen, và về nhà trước khi không còn ai đợi.">
+<meta property="og:image" content="https://nguyenthienhieu71.github.io/chan-troi-su-kien/og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="menu">
+<canvas id="view" role="img" data-ta="scene"></canvas>
+<div id="pops" aria-hidden="true"></div>
+<header>
+  <a class="mark" href="https://nguyenthienhieu71.github.io/">thiện hiếu</a>
+  <button id="sound" type="button" aria-pressed="true" data-ta="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="waves" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button>
+  <button id="lang" type="button"><span lang="vi">VI</span><span lang="en">EN</span></button>
+  <button id="pause" type="button" data-ta="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</header>
+<main>
+  <section id="menu" aria-labelledby="title">
+    <h1 id="title" lang="vi"><span>Chân Trời</span> <span>Sự Kiện</span></h1>
+    <div><p data-t="lede"></p><p class="cta"><button class="btn" id="start" type="button" data-t="start"></button><span id="best"></span></p><p id="how"></p></div>
+  </section>
+  <section id="hud">
+    <div id="score"><b id="data">0</b> <span data-t="data"></span><i id="mult">×1</i></div>
+    <p id="say" role="status"></p>
+    <div id="left"><div id="hull" role="img"><i></i><i></i><i></i></div><button id="boost" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg><span data-t="boost"></span><em></em></button></div>
+    <div id="gauge" role="img" data-ta="gauge"><i class="red"></i><i class="me"></i><i class="out"></i><span data-t="edge"></span></div>
+    <dl id="clocks"><div><dt data-t="ship"></dt><dd id="c-ship"></dd></div><div class="h"><dt data-t="home"></dt><dd id="c-home"></dd></div><div class="bar"><i></i></div></dl>
+  </section>
+  <section id="end" hidden aria-labelledby="end-h">
+    <h2 id="end-h" tabindex="-1"></h2><p id="end-p"></p>
+    <dl><div><dt id="r-data"></dt><dd id="r-n"></dd></div><div><dt data-t="ship"></dt><dd id="r-ship"></dd></div><div><dt data-t="home"></dt><dd id="r-home"></dd></div><div><dt data-t="r.deep"></dt><dd id="r-deep"></dd></div></dl>
+    <p class="cta"><button class="btn" id="again" type="button" data-t="again"></button><button class="btn ghost" id="copy" type="button" data-t="copy"></button></p>
+  </section>
+  <section id="halt" hidden><h2 data-t="paused"></h2><p class="cta"><button class="btn" id="resume" type="button" data-t="resume"></button></p></section>
+</main>
+<noscript><p class="fail">Game này cần JavaScript và WebGL 2.</p></noscript>
+</body>
+</html>
