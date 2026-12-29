@@ -1,52 +1,52 @@
-# Chân Trời Sự Kiện
+# Event Horizon
 
-Game lái tàu quanh một hố đen. Càng bay sát càng nhiều điểm, nhưng thời gian ở nhà trôi càng nhanh. Nhớ về trước khi không còn ai đợi.
+A game about flying around a black hole. The closer you get the more it pays, and the faster time runs at home. Get back while someone is still waiting.
 
-**[Chơi ngay](https://nguyenthienhieu71.github.io/chan-troi-su-kien/)** · Máy tính và điện thoại · Tiếng Việt và English
+**[Play now](https://nguyenthienhieu71.github.io/chan-troi-su-kien/)** · Desktop and mobile · English and Vietnamese
 
-![Tàu bay sát trên đĩa lửa, bên trái là bóng của hố đen](docs/1.jpg)
+![The ship skims the burning disc, with the shadow of the black hole on the left](docs/1.jpg)
 
-## Cách chơi
+## How to play
 
-- **Lái** bằng chuột, phím mũi tên, hoặc kéo ngón tay. Bên trái là hố đen, và nó luôn kéo bạn vào.
-- **Nhặt** những viên sáng xanh và vàng. Càng sát, mỗi viên càng đáng giá.
-- **Tránh** thiên thạch và những cột lửa phun lên từ đĩa. Lướt sát qua mà không chạm thì được thưởng.
-- **Bứt ra** bằng nút chuột, phím cách, hoặc nút trên màn hình, khi lỡ xuống quá sâu.
-- **Về nhà** qua cánh cổng mở ra sau mỗi 26 giây. Chưa về thì điểm chưa phải là của bạn. Ở lại thêm được nhiều hơn, nhưng nhà chỉ đợi 70 năm.
+- **Steer** with the mouse, the arrow keys, or a finger. The black hole is on your left and always pulls you in.
+- **Collect** the blue and gold lights. The closer in you are, the more each one is worth.
+- **Dodge** the asteroids and the columns of fire that burst out of the disc. A near miss earns a bonus.
+- **Break away** with the mouse button, the space bar, or the button on screen when you have gone too deep.
+- **Go home** through the gate that opens every 26 seconds. Until you do, the points are not yours. Staying longer earns more, but home only waits 70 years.
 
-![Cổng về nhà mở ra phía trước](docs/2.jpg)
+![The gate home opens ahead](docs/2.jpg)
 
-## Hình ảnh làm thế nào
+## How the picture is made
 
-Không có ảnh chụp hay mô hình tải sẵn nào. Với mỗi điểm ảnh, card đồ họa đi ngược theo một tia sáng qua không gian cong quanh hố đen (nghiệm Schwarzschild). Vì vậy bạn thấy phía sau của đĩa lửa vòng lên trên bóng đen, và một bên đĩa sáng hơn vì khí ở đó đang lao về phía bạn. Tàu và thiên thạch được nặn bằng mã, và ánh đĩa lửa hắt lên chúng được tính từ chính cái đĩa ấy. Máy yếu thì độ nét của bầu trời tự giảm để game vẫn mượt.
+There are no photos and no downloaded models. For every pixel, the graphics card traces a ray of light backwards through the curved space around the black hole (the Schwarzschild solution). That is why you see the far side of the disc arching over the shadow, and why one side is brighter: the gas there is rushing towards you. The ship and asteroids are sculpted in code, and the glow of the disc on them is computed from the disc itself. On slower machines the sky lowers its own resolution to keep the game smooth.
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/game.ts` | Luật chơi, tách hẳn khỏi phần vẽ, bước thời gian cố định |
-| `src/game.test.ts` | Có một phi công tự động bay 40 ván khác nhau để chắc rằng game chơi được |
-| `src/glsl.ts` | Đường đi của ánh sáng, đĩa lửa, vật liệu |
-| `src/shapes.ts` | Nặn tàu, thiên thạch, cánh cổng |
-| `src/view.ts` | Camera, hạt, ánh sáng loang, tự chỉnh chất lượng |
-| `src/sound.ts` | Nhạc và tiếng động, tạo ngay trong trình duyệt |
+| `src/game.ts` | The rules, fully separate from the drawing, on a fixed time step |
+| `src/game.test.ts` | An autopilot flies 40 different runs to make sure the game can be played |
+| `src/glsl.ts` | The path of light, the disc, the materials |
+| `src/shapes.ts` | Sculpts the ship, the asteroids and the gate |
+| `src/view.ts` | Camera, particles, bloom, automatic quality |
+| `src/sound.ts` | Music and sound effects, made in the browser |
 
-Thêm `?demo` vào cuối địa chỉ để xem phi công tự động chơi.
+Add `?demo` to the address to watch the autopilot play.
 
-## Chỗ nào chưa thật
+## What is not real
 
-- Ánh sáng cong theo công thức thật, nhưng hố đen này không quay. Muốn thời gian chậm tới mức vài phút bằng mấy chục năm thì ngoài đời cần một hố đen quay cực nhanh, và phải ở cực sát chân trời. Đường cong thời gian trong game là do tôi chọn cho kịch tính.
-- Tàu, thiên thạch và cánh cổng được vẽ thẳng, không bị bẻ cong như bầu trời.
-- Quỹ đạo tròn ổn định gần nhất quanh hố đen không quay ở 3 lần bán kính. Trong game đĩa lửa bắt đầu từ khoảng 1,9 lần cho dễ nhìn, và tàu bay được ở đó nhờ động cơ.
-- Các lá thư từ nhà là hư cấu.
+- Light bends by the real formula, but this black hole does not spin. For a few minutes to equal decades you would need one spinning extremely fast, and you would have to be extremely close to the horizon. I chose the time curve in the game for drama.
+- The ship, the asteroids and the gate are drawn straight, without the bending applied to the sky.
+- The closest stable circular orbit around a black hole that does not spin is at 3 times its radius. In the game the disc starts at about 1.9 times so it looks better, and the ship can fly there because of its engines.
+- The letters from home are fiction.
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License. Mã nguồn theo giấy phép [MIT](LICENSE).
+Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).

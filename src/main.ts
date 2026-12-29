@@ -2,7 +2,7 @@ import './style.css';
 import { Game, NO_RETURN, STEP, WARN, YEARS, pilot, type Steer } from './game';
 import { Sound } from './sound';
 import { FIRE, GOLD, ICE, MINT, View, forward, spot, type V } from './view';
-import { current, num, setLang, t, type Key } from './words';
+import { current, heading, num, setLang, t, type Key } from './words';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T, clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const canvas = $<HTMLCanvasElement>('#view'), body = document.body, still = matchMedia('(prefers-reduced-motion: reduce)').matches, coarse = matchMedia('(pointer: coarse)').matches;
@@ -35,7 +35,7 @@ function start() {
   const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`, age = (y: number) => (Math.floor(y) === 1 ? t('year1') : t('years', { n: Math.floor(y) }));
   let quiet = 0; const line = (k: Key, how = '', secs = 4) => { const e = $('#say'); if (how === 'letter' && quiet > 0.6 && e.className.includes('alarm')) return; e.textContent = t(k); e.className = `on ${how}`; quiet = secs; };
   function words() {
-    document.documentElement.lang = current(); document.title = t('title'); document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); }); document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
+    document.documentElement.lang = current(); document.title = t('title'); { const [a, b] = heading(), h = document.querySelectorAll('#title span'); h[0].textContent = a; h[1].textContent = b; } document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); }); document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
     $('#lang').setAttribute('aria-label', t('lang')); $('#best').textContent = best ? t('best', { n: num(best) }) : ''; $('#how').textContent = t(coarse ? 'touch' : 'keys'); $('#sound').setAttribute('aria-pressed', String(sound.on)); if (mode === 'end') report();
   }
   const pops = $('#pops'); function pop(p: V, text: string, cls: string) { const q = view.project(p); if (!q || pops.childElementCount > 9) return; const s = document.createElement('span'); s.textContent = text; s.className = cls; s.style.left = `${clamp(q[0], 30, innerWidth - 30)}px`; s.style.top = `${clamp(q[1], 60, innerHeight - 60)}px`; s.onanimationend = () => s.remove(); pops.append(s); }

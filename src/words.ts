@@ -18,9 +18,11 @@ const W = {
   fail: ['Máy này chưa bật được WebGL 2 nên không chạy được game. Bạn thử bản mới của Chrome, Edge, Firefox hoặc Safari nhé.', 'WebGL 2 is not available here, so the game cannot run. Please try a recent Chrome, Edge, Firefox or Safari.'],
 } satisfies Record<string, Pair>;
 export type Key = keyof typeof W;
-let lang: Lang = 'vi';
-try { const l = localStorage.getItem('lang'); lang = l === 'en' || l === 'vi' ? l : /^vi/i.test(navigator.language) ? 'vi' : 'en'; } catch { /* storage can be blocked */ }
+let lang: Lang = 'en';
+try { const l = localStorage.getItem('lang'); if (l === 'vi') lang = l; } catch { /* storage can be blocked */ }
 export const current = () => lang;
+/** the big title, in its two colours */
+export const heading = () => (lang === 'vi' ? ['Chân Trời', 'Sự Kiện'] : ['Event', 'Horizon']);
 export function setLang(l: Lang) { lang = l; try { localStorage.setItem('lang', l); } catch { /* fine */ } }
 export const t = (k: Key, v: Record<string, string | number> = {}) => (W[k] as Pair)[lang === 'vi' ? 0 : 1].replace(/\{(\w+)\}/g, (_, n: string) => String(v[n] ?? ''));
 export const num = (v: number, d = 0) => v.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
