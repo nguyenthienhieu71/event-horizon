@@ -2,7 +2,7 @@
 
 A game about flying around a black hole. The closer you get the more it pays, and the faster time runs at home. Get back while someone is still waiting.
 
-**[Play now](https://nguyenthienhieu71.github.io/chan-troi-su-kien/)** · Desktop and mobile · English and Vietnamese
+**[Play now](https://nguyenthienhieu71.github.io/event-horizon/)** · Desktop and mobile · English and Vietnamese
 
 ![The ship skims the burning disc, with the shadow of the black hole on the left](docs/1.jpg)
 
